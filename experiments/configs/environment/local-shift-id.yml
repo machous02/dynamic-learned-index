@@ -1,0 +1,7 @@
+dataset_path_prefix: "./data"
+dataset_config: "300K"
+n_clusters: 10
+save_per_operation_data: true
+data_distribution: "distribution_shift"
+queries: "in-distribution"
+n_queries: 1000

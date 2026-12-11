@@ -1,0 +1,54 @@
+dli:
+  arity: 10
+  bucket_shape: [500, 768]
+  distance_function: "inner-product"
+  sample_threshold: 10000
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  strategies:
+  - "bucket-router-driven"
+  rebuild_strategy: "no_rebuild"
+  train_config: 
+    epochs: 10
+    lr: 0.001
+    balance_classes: false
+    retrain_strategy: "scratch"
+  router_type: "bucket-router"
+  router_config:
+    k: 30
+    distance_function: "inner-product"
+    regressor_type: "Residual-MLP"
+    regressor_config:
+      arity: 10
+      used_features:
+      - "log_probability"
+      - "level_index"
+      - "probability"
+      - "level_size"
+      - "level_occupancy"
+      - "level_entropy"
+      - "normalized_level_entropy"
+      - "level_gini_impurity"
+      - "normalized_level_gini_impurity"
+      - "level_min_probability"
+      - "level_max_probability"
+      - "bucket_occupancy"
+      - "bucket_centroid_distance"
+      - "log_softmax_bucket_centroid_distance"
+      scale_features: true
+      hidden_layers: [16, 8]
+      train_config:
+        epochs: 1000
+        lr: 0.0001
+        balance_classes: true
+        retrain_strategy: "scratch"
+        early_stopping:
+          patience: 10
+          validation_split_ratio: 0.1
+      loss_fn: "MarginRanking"
+      margin: 0.5
+      frozen: "linear"
+    query_reservoir_config:
+      capacity: 100
+      dim: 768
+      init: "random"

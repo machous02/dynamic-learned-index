@@ -1,0 +1,20 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.13.2
+    hooks:
+      # Run the linter.
+      - id: ruff-check
+      # Run the formatter.
+      - id: ruff-format
+        verbose: true
+  # We use a custom shellcheck pre-commit hook that does not require a running Docker daemon.
+  # See https://github.com/koalaman/shellcheck/issues/2495
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        # Metacentrum PBS cluster job templates (hardcoded paths, $PBS_* vars) are brought
+        # from main as-is for reference and are not meant to pass local shellcheck. Excluded
+        # for now; to be cleaned up in a later pass.
+        exclude: '^(experiments/scripts/|setup_experiment\.sh$)'

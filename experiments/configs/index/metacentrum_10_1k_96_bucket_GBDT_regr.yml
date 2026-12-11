@@ -1,0 +1,78 @@
+dli:
+  arity: 10
+  bucket_shape: [1000, 96]
+  distance_function: "L2"
+  sample_threshold: 100000
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  strategies:
+  - "bucket-router-driven"
+  rebuild_strategy: "no_rebuild"
+  train_config: 
+    epochs: 10
+    lr: 0.001
+    balance_classes: false
+    retrain_strategy: "scratch"
+  router_type: "bucket-router"
+  router_config:
+    k: 30
+    distance_function: "L2"
+    regressor_type: "GBDT"
+    regressor_config:
+      arity: 10
+      used_features:
+      - 'probability'
+      - 'log_probability'
+      - 'level_index'
+      - 'level_size'
+      - 'level_occupancy'
+      - 'bucket_index'
+      - 'level_entropy'
+      - 'normalized_level_entropy'
+      - 'level_gini_impurity'
+      - 'normalized_level_gini_impurity'
+      - 'level_min_probability'
+      - 'level_max_probability'
+      - 'bucket_occupancy'
+      - 'bucket_centroid_similarity'
+      - 'softmax_bucket_centroid_similarity'
+      - 'log_softmax_bucket_centroid_similarity'
+      - 'bucket_min_item_centroid_similarity'
+      - 'bucket_max_item_centroid_similarity'
+      - 'bucket_mean_item_centroid_similarity'
+      # - 'bucket_min_pairwise_similarity'
+      # - 'bucket_max_pairwise_similarity'
+      # - 'bucket_mean_pairwise_similarity'
+      - 'softmax_bucket_min_item_centroid_similarity'
+      - 'softmax_bucket_max_item_centroid_similarity'
+      - 'softmax_bucket_mean_item_centroid_similarity'
+      # - 'softmax_bucket_min_pairwise_similarity'
+      # - 'softmax_bucket_max_pairwise_similarity'
+      # - 'softmax_bucket_mean_pairwise_similarity'
+      scale: "none"
+      hidden_layers: [32, 16]
+      train_config:
+        epochs: 100
+        lr: 0.1
+        balance_classes: true
+        retrain_strategy: "scratch"
+        early_stopping:
+          patience: 5
+          validation_split_ratio: 0.1
+      loss_fn: "MSE"
+      loss_fn_params: {}
+      frozen: "none"
+    query_reservoir_config:
+      capacity: 200
+      dim: 96
+      init: "random"
+    scratch_percentage_cutoff: 0.5
+    minimum_training_percentage: 0.3
+    inserts_to_retrain: 1
+    deletes_to_retrain: 1
+    synchronous_training: true
+    n_candidates: 50000
+  always_search_buffer: true
+  maintain_statistics: true
+  cache_k: 30
+  num_threads: 8

@@ -1,0 +1,4 @@
+# Shell scripts and shellcheck config must use LF so shellcheck (and the shells
+# that run them) don't choke on carriage returns, regardless of core.autocrlf.
+*.sh text eol=lf
+.shellcheckrc text eol=lf

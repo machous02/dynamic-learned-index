@@ -1,0 +1,15 @@
+dli:
+  arity: 3
+  bucket_shape: [5000, 768]
+  distance_function: "inner-product"
+  sample_threshold: 100000
+  # May be overridden by CLI
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  bloom_filter:
+    false_positive_probability: 0.01
+    enable_repeat_insert: false
+    multiplicative_factor: 1.0
+  strategies:
+    - "model-driven-normalized"
+  rebuild_strategy: "basic_rebuild"

@@ -1,0 +1,46 @@
+﻿dli:
+  arity: 3
+  bucket_shape: [200, 768]
+  distance_function: "inner-product"
+  sample_threshold: 5000
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  strategies:
+  - "model-driven-normalized"
+  - "level-router-driven"
+  rebuild_strategy: "no_rebuild"
+  train_config: 
+    epochs: 10
+    lr: 0.001
+    balance_classes: false
+    retrain_strategy: "scratch"
+  router_type: "level-router"
+  router_config:
+    input_dim: 3
+    k: 30
+    distance_function: "inner-product"
+    regressor_type: "MLP"
+    regressor_config:
+      arity: 3
+      used_features:
+      - "level_index"
+      - "level_size"
+      - "level_occupancy"
+      - "level_entropy"
+      - "level_min_probability"
+      - "level_max_probability"
+      hidden_layers: [16]
+      train_config:
+        epochs: 1000
+        lr: 0.01
+        balance_classes: false
+        retrain_strategy: "scratch"
+        early_stopping:
+          patience: 10
+          validation_split_ratio: 0.1
+      loss_fn: "MSE"
+      frozen: false
+    query_reservoir_config:
+      capacity: 50
+      dim: 768
+      init: "random"

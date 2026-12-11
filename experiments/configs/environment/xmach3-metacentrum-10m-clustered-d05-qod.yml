@@ -1,0 +1,7 @@
+dataset_path_prefix: "/storage/brno2/home/xmach3/datasets/sisap24"
+dataset_config: "10M"
+n_queries: 1000
+n_clusters: 10
+data_distribution: "distribution_shift"
+queries: "out-of-distribution"
+cluster_shuffle_ratio: 0.5

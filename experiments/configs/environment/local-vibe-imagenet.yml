@@ -1,0 +1,3 @@
+dataset_path_prefix: "./data/vibe_imagenet"
+dataset_config: "VIBE_IMAGENET"
+n_queries: 1000

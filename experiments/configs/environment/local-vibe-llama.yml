@@ -1,0 +1,3 @@
+dataset_path_prefix: "./data/vibe_llama"
+dataset_config: "VIBE_LLAMA"
+n_queries: 1000

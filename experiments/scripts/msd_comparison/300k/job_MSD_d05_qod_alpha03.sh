@@ -1,0 +1,20 @@
+#!/bin/bash
+
+#PBS -l select=1:ncpus=8:mem=32gb:cluster=tyra
+#PBS -l walltime=24:00:00
+#PBS -o /storage/brno2/home/xmach3/DynamicLearnedIndex/experiments/metacentrum-logs
+#PBS -e /storage/brno2/home/xmach3/DynamicLearnedIndex/experiments/metacentrum-logs
+#PBS -N job_MSD_d05_qod_alpha03
+
+export OMP_NUM_THREADS=$PBS_NUM_PPN
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source "${HOME}/.local/bin/env"
+
+cd '/storage/brno2/home/xmach3/DynamicLearnedIndex' || exit 4
+uv run python experiments/insert_delete_experiment.py \
+    --index_config_name='metacentrum_10_500_MSD' \
+    --scenario_config_name='insert-only-300k-alpha-03' \
+    --env_config_name='xmach3-metacentrum-300k-clustered-d05-qod' \
+    &>"/storage/brno2/home/xmach3/DynamicLearnedIndex/experiments/metacentrum-logs/${PBS_JOBID}.LOG"
+exit $?

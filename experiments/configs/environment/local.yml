@@ -1,0 +1,3 @@
+dataset_path_prefix: "./data"
+dataset_config: "300K"
+n_queries: 1000

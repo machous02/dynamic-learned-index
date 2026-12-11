@@ -1,0 +1,75 @@
+dli:
+  arity: 3
+  bucket_shape: [1000, 128]
+  distance_function: "inner-product"
+  sample_threshold: 10000
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  strategies:
+  - "bucket-router-driven"
+  rebuild_strategy: "no_rebuild"
+  train_config: 
+    epochs: 10
+    lr: 0.001
+    balance_classes: false
+    retrain_strategy: "scratch"
+  router_type: "bucket-router"
+  router_config:
+    k: 30
+    distance_function: "inner-product"
+    regressor_type: "MLP"
+    regressor_config:
+      arity: 10
+      used_features:
+      - 'probability'
+      - 'log_probability'
+      - 'level_index'
+      - 'level_size'
+      - 'level_occupancy'
+      - 'bucket_index'
+      - 'level_entropy'
+      - 'normalized_level_entropy'
+      - 'level_gini_impurity'
+      - 'normalized_level_gini_impurity'
+      - 'level_min_probability'
+      - 'level_max_probability'
+      - 'bucket_occupancy'
+      - 'bucket_centroid_similarity'
+      - 'softmax_bucket_centroid_similarity'
+      - 'log_softmax_bucket_centroid_similarity'
+      - 'bucket_min_item_centroid_similarity'
+      - 'bucket_max_item_centroid_similarity'
+      - 'bucket_mean_item_centroid_similarity'
+      - 'bucket_min_pairwise_similarity'
+      - 'bucket_max_pairwise_similarity'
+      - 'bucket_mean_pairwise_similarity'
+      - 'softmax_bucket_min_item_centroid_similarity'
+      - 'softmax_bucket_max_item_centroid_similarity'
+      - 'softmax_bucket_mean_item_centroid_similarity'
+      - 'softmax_bucket_min_pairwise_similarity'
+      - 'softmax_bucket_max_pairwise_similarity'
+      - 'softmax_bucket_mean_pairwise_similarity'
+      scale: "both"
+      hidden_layers: [32, 16]
+      train_config:
+        epochs: 1000
+        lr: 0.0001
+        balance_classes: false
+        retrain_strategy: "scratch"
+        early_stopping:
+          patience: 10
+          validation_split_ratio: 0.1
+      loss_fn: "MarginRanking"
+      loss_fn_params:
+        margin: 0.5
+      frozen: "none"
+    query_reservoir_config:
+      capacity: 100
+      dim: 128
+      init: "random"
+    scratch_percentage_cutoff: 0.5
+    minimum_training_percentage: 0.3
+    inserts_to_retrain: 1
+    deletes_to_retrain: 1
+    synchronous_training: true
+  maintain_statistics: true

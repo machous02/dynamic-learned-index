@@ -1,0 +1,17 @@
+dli:
+  arity: 10
+  bucket_shape: [1000, 96]
+  distance_function: "L2"
+  sample_threshold: 100000
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  strategies:
+  - "model-driven-normalized"
+  rebuild_strategy: "no_rebuild"
+  train_config: 
+    epochs: 10
+    lr: 0.001
+    balance_classes: false
+    retrain_strategy: "scratch"
+  maintain_statistics: false
+  num_threads: 8

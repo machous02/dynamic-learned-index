@@ -1,0 +1,6 @@
+dataset_path_prefix: "/storage/brno12-cerit/home/prochazka/fi-lmi-data/data/LAION2B"
+dataset_config: "10M"
+n_clusters: 10
+save_per_operation_data: true
+data_distribution: "clustered"
+queries: "out-of-distribution"

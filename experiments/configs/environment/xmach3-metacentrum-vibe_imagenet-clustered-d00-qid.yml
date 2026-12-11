@@ -1,0 +1,7 @@
+dataset_path_prefix: "/storage/brno2/home/xmach3/datasets/vibe_imagenet"
+dataset_config: "VIBE_IMAGENET"
+n_queries: 1000
+n_clusters: 10
+data_distribution: "distribution_shift"
+queries: "in-distribution"
+cluster_shuffle_ratio: 0.0

@@ -1,0 +1,11 @@
+*.h5
+__pycache__/
+.idea/
+experiments/results/*/
+*.egg-info
+env/
+.DS_Store
+.vscode/
+*.log
+*experiment_results*
+experiments/metacentrum-logs/

@@ -1,0 +1,3 @@
+dataset_path_prefix: "./data/deep1b"
+dataset_config: "DEEP1B_10M"
+n_queries: 1000

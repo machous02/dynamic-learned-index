@@ -1,0 +1,11 @@
+search:
+  k: 30
+  n_candidates: 5000
+  faiss_max_threads: 4
+  python_max_workers: 8
+  verbose: true
+  ef_search: 100
+initial_batch_ratio: 0.1
+delete_ratio: 0.5
+delete_from: "random"
+batches: 3

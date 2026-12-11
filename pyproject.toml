@@ -1,0 +1,68 @@
+[project]
+name = "dli"
+version = "0.1.0"
+description = "Dynamic Learned Index implementation"
+readme = "README.md"
+authors = [{ name = "David Procházka", email = "david@prochazka.dev" }, {name = "Emma Sommerová", email = "emmasommer2612@gmail.com"}]
+requires-python = "==3.12.*"
+dependencies = [
+    # Core dependencies
+    "faiss-cpu",
+    "torch==2.6.0",
+    "numpy",
+    # Logging
+    "loguru",
+    # Profiling
+    "psutil",
+    # Dataset loading
+    "h5py",
+    "requests",
+    # BLISS
+    "scikit-learn",
+    # Evaluation
+    "tqdm",
+    # Visualization
+    "seaborn",
+    "pandas",
+    # Other indexes
+    "hnswlib",
+    # Statistics
+    "scipy",
+    # Configs
+    "jsonschema",
+    "pyyaml",
+    # Additional dependencies
+    "fastbloom-rs",
+    "plotly>=6.5.0",
+    "kaleido",
+    "safetensors>=0.7.0",
+    "dash (>=3.3.0,<4.0.0)",
+    # Python vs Rust comparison driver
+    "click",
+    "matplotlib",
+    "captum>=0.9.0",
+    "lightgbm>=4.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff", "pre-commit"]
+
+[tool.uv.sources]
+# macOS uses PyPI (standard wheels with Metal support)
+# Linux uses CPU-optimized wheels from PyTorch index
+torch = [
+    { index = "pytorch-cpu", marker = "platform_system == 'Linux'" }
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dli", "experiments"]

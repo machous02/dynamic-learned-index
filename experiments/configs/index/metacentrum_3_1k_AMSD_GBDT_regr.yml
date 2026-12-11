@@ -1,0 +1,53 @@
+dli:
+  arity: 3
+  bucket_shape: [1000, 128]
+  distance_function: "inner-product"
+  sample_threshold: 10000
+  compaction_strategy: "bentley-saxe"
+  deletion_method: "oid_to_bucket"
+  strategies:
+  - "auto-model-similarity-driven"
+  rebuild_strategy: "no_rebuild"
+  train_config: 
+    epochs: 10
+    lr: 0.001
+    balance_classes: false
+    retrain_strategy: "scratch"
+  router_type: "alpha-router"
+  router_config:
+    k: 30
+    distance_function: "inner-product"
+    regressor_type: "GBDT"
+    regressor_config:
+      arity: 10
+      used_features:
+      - 'entropy'
+      - 'max_probability'
+      - 'mean_probability'
+      - 'std_probability'
+      - 'max_centroid_similarity'
+      - 'mean_centroid_similarity'
+      - 'std_centroid_similarity'
+      scale: "none"
+      hidden_layers: [32, 16]
+      train_config:
+        epochs: 1000
+        lr: 0.0001
+        balance_classes: false
+        retrain_strategy: "scratch"
+        early_stopping:
+          patience: 10
+          validation_split_ratio: 0.1
+      loss_fn: "MSE"
+      loss_fn_params: {}
+      frozen: "none"
+    query_reservoir_config:
+      capacity: 100
+      dim: 128
+      init: "random"
+    scratch_percentage_cutoff: 0.5
+    minimum_training_percentage: 0.3
+    inserts_to_retrain: 1
+    deletes_to_retrain: 1
+    synchronous_training: true
+  maintain_statistics: true
